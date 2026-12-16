@@ -2,6 +2,6 @@
 
 До изображения.
 
-![Красный квадрат](screenshots/test-embed.svg)
+![Красный квадрат](screenshots/test-embed.svg?v=2)
 
 После изображения.
