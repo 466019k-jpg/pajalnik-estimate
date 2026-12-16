@@ -1,0 +1,20 @@
+{
+  "workshop": "Паяльник",
+  "currency": "RUB",
+  "services": [
+    {
+      "name": "Диагностика",
+      "price": 900
+    },
+    {
+      "name": "Чистка ноутбука",
+      "price": 1500
+    },
+    {
+      "name": "Замена батареи",
+      "price": 2200,
+      "note": "За работу"
+    }
+  ],
+  "contact": "client@example.com"
+}

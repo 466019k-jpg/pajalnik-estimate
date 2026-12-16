@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Смета Паяльника — простой конструктор сметы для мастерской: загрузите прайс в JSON, отметьте услуги и получите готовый расчёт для клиента."
+    />
+    <title>Смета Паяльника — конструктор сметы для мастерской</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#price-list">Перейти к выбору услуг</a>
+
+    <div class="page">
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+              <rect width="48" height="48" rx="14" fill="#cb5b23" />
+              <path
+                d="M26.8 7 15.5 26.1h8.2L20.7 41l12-20.2h-8.3L26.8 7Z"
+                fill="#fff7ea"
+              />
+            </svg>
+          </span>
+          <div class="brand-text">
+            <p class="eyebrow">Учебный проект · первая версия</p>
+            <h1>Смета Паяльника</h1>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-ghost" id="reset-button">Сбросить</button>
+          <button type="button" class="btn btn-primary" id="demo-button">
+            Загрузить демо
+          </button>
+        </div>
+      </header>
+
+      <p class="page-intro">
+        Отметьте услуги, укажите количество — и смета для клиента готова. Расчёт
+        происходит в браузере, данные никуда не отправляются.
+      </p>
+
+      <main class="layout">
+        <div class="workspace">
+          <section class="panel data-panel" aria-labelledby="data-title">
+            <div class="panel-heading">
+              <span class="step" aria-hidden="true">01</span>
+              <div>
+                <h2 id="data-title">Данные мастерской</h2>
+                <p>Прайс и контакт в формате JSON</p>
+              </div>
+            </div>
+
+            <label class="sr-only" for="data-input">JSON с данными мастерской</label>
+            <textarea
+              id="data-input"
+              spellcheck="false"
+              autocomplete="off"
+              aria-describedby="data-help"
+              placeholder='{
+  "workshop": "Название мастерской",
+  "currency": "RUB",
+  "contact": "client@example.com",
+  "services": [
+    { "name": "Диагностика", "price": 900 }
+  ]
+}'
+            ></textarea>
+
+            <div class="data-toolbar">
+              <button type="button" class="btn btn-dark" id="apply-button">
+                Применить данные
+              </button>
+              <label class="btn btn-outline file-button">
+                <input id="file-input" type="file" accept=".json,application/json" />
+                Выбрать JSON
+              </label>
+              <span class="hotkey" aria-hidden="true">Ctrl / ⌘ + Enter</span>
+            </div>
+
+            <p class="data-status" id="data-status" role="status"></p>
+            <ul class="error-list" id="data-errors" role="alert" hidden></ul>
+
+            <details class="format-help" id="data-help">
+              <summary>Какие поля нужны в JSON?</summary>
+              <p>
+                <code>workshop</code> — название мастерской, <code>currency</code> — только
+                <code>RUB</code>, <code>contact</code> — контакт для клиента,
+                <code>services</code> — массив услуг с полями <code>name</code> (название),
+                <code>price</code> (число) и необязательным <code>note</code> (примечание).
+                Пример лежит в файле <code>demo_repairs.json</code>.
+              </p>
+            </details>
+          </section>
+
+          <section class="panel catalog-panel" id="price-list" aria-labelledby="catalog-title">
+            <div class="panel-heading">
+              <span class="step" aria-hidden="true">02</span>
+              <div>
+                <h2 id="catalog-title">Выберите услуги</h2>
+                <p>Количество — от 1 до 99</p>
+              </div>
+              <span class="count-badge" id="catalog-count" hidden></span>
+            </div>
+
+            <div class="catalog-empty" id="catalog-empty">
+              <span class="empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                  <path
+                    d="M5 7.5h14M5 12h14M5 16.5h9"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+              <p><strong>Прайс ещё не загружен</strong></p>
+              <p>Нажмите «Загрузить демо» или вставьте JSON в блок слева.</p>
+            </div>
+
+            <div id="catalog" class="catalog"></div>
+          </section>
+        </div>
+
+        <aside class="preview-panel" aria-label="Готовая смета">
+          <div class="preview-heading">
+            <div>
+              <p class="eyebrow">Результат</p>
+              <h2>Смета для клиента</h2>
+            </div>
+            <span class="status-pill" id="estimate-status" data-state="empty">
+              Ожидает данные
+            </span>
+          </div>
+
+          <article class="paper is-empty" id="estimate-preview" aria-label="Текст сметы">
+            <div class="paper-head">
+              <span>Смета на работы</span>
+              <span class="paper-date" id="preview-date"></span>
+            </div>
+            <h3 class="paper-workshop" id="preview-workshop">Здесь появится смета</h3>
+            <p class="paper-contact" id="preview-contact">
+              Загрузите прайс, отметьте услуги — и расчёт появится на этом листе.
+            </p>
+            <div class="paper-rule" aria-hidden="true"></div>
+            <div class="paper-lines" id="preview-lines"></div>
+            <div class="paper-total" id="preview-total-row" hidden>
+              <span>Итого</span>
+              <strong id="preview-total">0 ₽</strong>
+            </div>
+            <p class="paper-foot" id="preview-foot" hidden>Спасибо за обращение!</p>
+          </article>
+
+          <div class="preview-actions" role="group" aria-label="Сохранить смету">
+            <button type="button" class="btn btn-outline" id="copy-button" disabled>
+              Копировать
+            </button>
+            <button type="button" class="btn btn-dark" id="download-button" disabled>
+              Скачать .txt
+            </button>
+            <button type="button" class="btn btn-outline" id="print-button" disabled>
+              Печать / PDF
+            </button>
+          </div>
+
+          <p class="privacy-note">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+              <rect x="4" y="9" width="12" height="8" rx="2" stroke="currentColor" stroke-width="1.6" />
+              <path d="M7 9V6.5a3 3 0 0 1 6 0V9" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+            <span>Данные не отправляются на сервер и хранятся только в этом браузере.</span>
+          </p>
+        </aside>
+      </main>
+
+      <footer class="site-footer">
+        <span>Смета Паяльника · учебный проект</span>
+        <span>Демо-мастерская «Паяльник» · цены в рублях</span>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
