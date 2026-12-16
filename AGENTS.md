@@ -13,7 +13,7 @@
 - `core.mjs` — проверка данных, расчёт сметы, форматирование текста.
 - `demo_repairs.json` — учебный прайс мастерской «Паяльник».
 - `tests/core.test.mjs` — модульные тесты.
-- `scripts/e2e.mjs` — сквозная проверка в браузере и скриншоты в `docs/screenshots`.
+- `scripts/e2e.mjs` — сквозная проверка в браузере и PNG-скриншоты; `scripts/make_svg_screenshots.py` — публикация SVG-обёрток для README.
 - `ACCEPTANCE.md` — фактические результаты проверок; `DEMO.md` — описание демонстрации.
 
 ## Запуск и проверка
@@ -30,5 +30,7 @@ npm install --no-save playwright@1.55.0
 npx playwright install chromium
 node scripts/e2e.mjs                 # 64 проверки, обновляет docs/screenshots
 ```
+
+Для показа в README скриншоты публикуются как SVG со встроенным WebP: `python3 scripts/make_svg_screenshots.py` (нужен Pillow).
 
 Не открывать `index.html` через `file://`: ES-модули и загрузка демо-JSON работают только через локальный HTTP-сервер. В публикуемых файлах держать только вымышленные данные, без ключей, паролей и `.env`.
